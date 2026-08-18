@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- En O17 esto era una customización de Studio que colgaba las seis columnas
+         después de `company_id`, con optional="show". Se replica el mismo lugar y el
+         mismo comportamiento para que la pantalla se vea igual. -->
+    <record id="product_supplierinfo_list_dto" model="ir.ui.view">
+        <field name="name">product.supplierinfo.list.dto</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="yaguven_valor_inicial" optional="show"/>
+                <field name="yaguven_dto_1" optional="show"/>
+                <field name="yaguven_dto_2" optional="show"/>
+                <field name="yaguven_dto_3" optional="show"/>
+                <field name="yaguven_dto_4" optional="show"/>
+                <field name="yaguven_dto_5" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- En el formulario los campos van junto al precio, que es el número que sale
+         de ellos. En O17 Studio sólo tocaba la lista; acá se agregan también acá
+         porque una línea suelta se carga por el formulario. -->
+    <record id="product_supplierinfo_form_dto" model="ir.ui.view">
+        <field name="name">product.supplierinfo.form.dto</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='price']" position="after">
+                <field name="yaguven_valor_inicial"/>
+                <field name="yaguven_dto_1"/>
+                <field name="yaguven_dto_2"/>
+                <field name="yaguven_dto_3"/>
+                <field name="yaguven_dto_4"/>
+                <field name="yaguven_dto_5"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- El gesto que ya conocen: la acción vive en la ruedita ⚙ de la lista y del
+         formulario, igual que la acción de servidor de O17. Lo único que cambia es
+         que el cálculo está en el modelo y no escrito acá adentro. -->
+    <record id="action_actualizar_precio_compra" model="ir.actions.server">
+        <field name="name">Actualizar precio de compra</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="binding_model_id" ref="product.model_product_supplierinfo"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_yaguven_actualizar_precio_compra()</field>
+    </record>
+
+</odoo>
