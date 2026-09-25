@@ -12,7 +12,7 @@ El precio de compra sale de aplicar los cinco descuentos EN CASCADA sobre el val
 inicial. El botón escribe ese precio en la línea y, además, el costo
 (`standard_price`) de la plantilla del producto.
 """,
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'author': 'Guvens Consultora',
     'website': 'https://yaguven.com',
     'category': 'Purchases',
