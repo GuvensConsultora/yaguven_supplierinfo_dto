@@ -59,10 +59,15 @@ class ProductSupplierinfo(models.Model):
                 continue
             precio = linea._yaguven_precio_con_dtos()
             compania = linea.company_id or self.env.company
-            if linea.product_tmpl_id:
-                linea.product_tmpl_id.with_company(compania).write(
-                    {'standard_price': precio})
+            # Primero la línea, con los permisos del usuario: si no puede tocar la lista de
+            # precios del proveedor, se frena acá y no se escribe nada.
             linea.write({'price': precio})
+            if linea.product_tmpl_id:
+                # El costo con sudo: quien actualiza precios de compra no necesita el permiso
+                # «Productos / Crear», que habilita editar cualquier dato del producto
+                # (pedido de Anael 01/12/2026 para Julián). Sólo se escribe el costo.
+                linea.product_tmpl_id.sudo().with_company(compania).write(
+                    {'standard_price': precio})
             tocadas += 1
 
         if salteadas:
